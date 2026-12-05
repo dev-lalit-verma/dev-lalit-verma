@@ -17,7 +17,7 @@ jobs:
 
       - uses: yoshi389111/github-profile-3d-contrib@0.8.0
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
 
       - uses: actions/setup-python@v5
@@ -26,7 +26,7 @@ jobs:
 
       - name: Refresh animated SVG stats
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
           GH_USERNAME: ${{ github.repository_owner }}
         run: python scripts/build_svgs.py --fetch-github
 
