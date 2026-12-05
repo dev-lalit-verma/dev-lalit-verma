@@ -744,12 +744,8 @@ def build_id_dashboard(theme_name: str = "dark") -> str:
     .{ns}-sans {{ font-family: 'Inter', sans-serif; }}
     .{ns}-mono {{ font-family: 'JetBrains Mono', monospace; }}
     @keyframes {ns}-swing {{
-      0% {{ transform: rotate(9deg); }}
-      22% {{ transform: rotate(-6deg); }}
-      45% {{ transform: rotate(4deg); }}
-      68% {{ transform: rotate(-2deg); }}
-      85% {{ transform: rotate(1deg); }}
-      100% {{ transform: rotate(0deg); }}
+      0%, 100% {{ transform: rotate(-4.5deg); }}
+      50% {{ transform: rotate(4.5deg); }}
     }}
     @keyframes {ns}-foil {{
       0% {{ transform: translateX(-220px) skewX(-20deg); }}
@@ -766,7 +762,7 @@ def build_id_dashboard(theme_name: str = "dark") -> str:
     }}
     .{ns}-pendulum {{
       transform-origin: 155px 0px;
-      animation: {ns}-swing 3.2s cubic-bezier(0.25, 0.8, 0.25, 1) 0s both;
+      animation: {ns}-swing 4s ease-in-out infinite;
     }}
     .{ns}-sweep {{
       animation: {ns}-foil 5s ease-in-out infinite;
@@ -873,31 +869,8 @@ def build_id_dashboard(theme_name: str = "dark") -> str:
 
 def build_connect(theme_name: str = "dark") -> str:
     t = THEMES[theme_name]
-    w, h = 880, 316
+    w, h = 880, 230
     ns = f"conn-{theme_name}"
-    cards = [
-        ("LinkedIn", "in/dev-lalit-verma", "linkedin", "#0284c7" if t["is_light"] else "#38bdf8", 448, 84, 198),
-        ("GitHub", "@dev-lalit-verma", "github", "#0f172a" if t["is_light"] else "#e2e8f0", 658, 84, 198),
-        ("Email", "lkyvrma@gmail.com", "gmail", t["accent_pink"], 448, 158, 198),
-        ("Instagram", "@lkybhati", "instagram", t["accent_violet"], 658, 158, 198),
-        ("Buy Me a Coffee", "buymeacoffee.com/lalitverma", "buymeacoffee", "#d97706" if t["is_light"] else "#facc15", 448, 232, 408),
-    ]
-    cards_svg = []
-    for i, (title, sub, slug, color, cx, cy, cw) in enumerate(cards):
-        arrow_x = cw - 24
-        cards_svg.append(f"""
-        <g transform="translate({cx}, {cy})">
-          <rect width="{cw}" height="62" rx="12" fill="{t['card']}" stroke="{color}" stroke-opacity="0.35"/>
-          <rect x="12" y="13" width="36" height="36" rx="9" fill="{t['inner']}" stroke="{color}" stroke-opacity="0.4"/>
-          {icon_svg(slug, 21, 22, 18, color)}
-          <text x="58" y="28" fill="{t['text_main']}" font-size="13.5" class="{ns}-title">{title}</text>
-          <text x="58" y="45" fill="{t['text_muted']}" font-size="10" class="{ns}-mono">{sub}</text>
-          <text x="{arrow_x}" y="36" fill="{color}" font-size="14" class="{ns}-mono">
-            →
-            <animateTransform attributeName="transform" type="translate" values="0,0;4,0;0,0" dur="1.8s" begin="{i*0.3:.1f}s" repeatCount="indefinite"/>
-          </text>
-        </g>""")
-
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Connect with Lalit Verma">
   <style>
     {shared_fonts_css()}
@@ -913,24 +886,53 @@ def build_connect(theme_name: str = "dark") -> str:
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="{ns}-img-mask">
-      <rect x="20" y="18" width="396" height="280" fill="url(#{ns}-vignette)"/>
+      <rect x="20" y="16" width="330" height="198" fill="url(#{ns}-vignette)"/>
     </mask>
     <clipPath id="{ns}-img-clip">
-      <rect x="20" y="18" width="396" height="280" rx="12"/>
+      <rect x="20" y="16" width="330" height="198" rx="12"/>
     </clipPath>
   </defs>
   {card_shell_bg(ns, w, h, t)}
 
-  <!-- Left: Pointing Character in sleek studio frame -->
-  <rect x="20" y="18" width="396" height="280" rx="12" fill="#0d0e16" stroke="{t['border_subtle']}" stroke-opacity="0.1"/>
+  <rect x="20" y="16" width="330" height="198" rx="12" fill="#0d0e16" stroke="{t['border_subtle']}" stroke-opacity="0.1"/>
   <g clip-path="url(#{ns}-img-clip)" mask="url(#{ns}-img-mask)">
-    <image href="data:image/jpeg;base64,{CONNECT_IMG_B64}" x="20" y="18" width="396" height="280" preserveAspectRatio="xMidYMid slice"/>
+    <image href="data:image/jpeg;base64,{CONNECT_IMG_B64}" x="20" y="12" width="330" height="206" preserveAspectRatio="xMidYMid slice"/>
   </g>
 
-  <text x="448" y="48" fill="{t['text_main']}" font-size="22" class="{ns}-title">Let's build something scalable</text>
-  <text x="448" y="70" fill="{t['text_muted']}" font-size="12.5" class="{ns}-sans">Open to .NET, Angular/React, Cloud &amp; AI collaborations.</text>
+  <rect x="380" y="34" width="144" height="24" rx="12" fill="{t['pill_bg']}" stroke="{t['accent_cyan']}" stroke-opacity="0.4"/>
+  <circle cx="395" cy="46" r="3.5" fill="#10b981"/>
+  <text x="406" y="50" fill="{t['pill_text']}" font-size="10.5" class="{ns}-mono">OPEN TO WORK</text>
 
-  {"".join(cards_svg)}
+  <text x="380" y="94" fill="{t['text_main']}" font-size="26" class="{ns}-title">Let's build something scalable</text>
+  <text x="380" y="124" fill="{t['text_muted']}" font-size="13.5" class="{ns}-sans">Open to .NET, Angular/React, Azure Cloud &amp; Python AI collaborations.</text>
+  <text x="380" y="152" fill="{t['text_sub']}" font-size="12" class="{ns}-mono">Click any card below to connect directly ↓</text>
+
+  <rect x="380" y="172" width="466" height="34" rx="9" fill="{t['card']}" stroke="{t['border_subtle']}" stroke-opacity="{t['border_op']}"/>
+  <text x="396" y="193" fill="{t['accent_cyan']}" font-size="11.5" class="{ns}-mono">📍 Jaipur, India  ·  🌐 devlalitverma.com  ·  ✉️ lkyvrma@gmail.com</text>
+</svg>
+"""
+
+
+def build_link_button(btn_id: str, title: str, sub: str, slug: str, color_dark: str, color_light: str, theme_name: str = "dark") -> str:
+    t = THEMES[theme_name]
+    color = color_light if t["is_light"] else color_dark
+    w, h = 280, 68
+    ns = f"btn-{btn_id}-{theme_name}"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{title}">
+  <style>
+    {shared_fonts_css()}
+    .{ns}-title {{ font-family: 'Space Grotesk', sans-serif; font-weight: 700; }}
+    .{ns}-mono {{ font-family: 'JetBrains Mono', monospace; }}
+  </style>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="{t['card']}" stroke="{color}" stroke-opacity="0.4" stroke-width="1.2"/>
+  <rect x="14" y="15" width="38" height="38" rx="9" fill="{t['inner']}" stroke="{color}" stroke-opacity="0.4"/>
+  {icon_svg(slug, 24, 25, 18, color)}
+  <text x="64" y="31" fill="{t['text_main']}" font-size="14" class="{ns}-title">{title}</text>
+  <text x="64" y="49" fill="{t['text_muted']}" font-size="10.5" class="{ns}-mono">{sub}</text>
+  <text x="{w-26}" y="39" fill="{color}" font-size="15" class="{ns}-mono">
+    →
+    <animateTransform attributeName="transform" type="translate" values="0,0;4,0;0,0" dur="1.8s" repeatCount="indefinite"/>
+  </text>
 </svg>
 """
 
@@ -958,6 +960,22 @@ def main():
             content = fn(theme)
             out_path = os.path.join(ROOT, filename)
             with open(out_path, "w", encoding="utf-8") as f:
+                f.write(content)
+            print(f"Wrote {filename}: {len(content) // 1024} KB")
+
+    buttons = [
+        ("linkedin", "LinkedIn", "in/dev-lalit-verma", "linkedin", "#38bdf8", "#0284c7"),
+        ("github", "GitHub", "@dev-lalit-verma", "github", "#e2e8f0", "#0f172a"),
+        ("email", "Email", "lkyvrma@gmail.com", "gmail", "#f472b6", "#db2777"),
+        ("instagram", "Instagram", "@lkybhati", "instagram", "#a78bfa", "#7c3aed"),
+        ("coffee", "Buy Me a Coffee", "buymeacoffee.com/lalitverma", "buymeacoffee", "#facc15", "#d97706"),
+    ]
+    for bid, title, sub, slug, c_dark, c_light in buttons:
+        for theme in ("dark", "light"):
+            suffix = "" if theme == "dark" else "-light"
+            filename = f"btn-{bid}{suffix}.svg"
+            content = build_link_button(bid, title, sub, slug, c_dark, c_light, theme)
+            with open(os.path.join(ROOT, filename), "w", encoding="utf-8") as f:
                 f.write(content)
             print(f"Wrote {filename}: {len(content) // 1024} KB")
 
