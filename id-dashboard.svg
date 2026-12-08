@@ -156,7 +156,7 @@
 
     <rect x="132" width="120" height="72" rx="10" fill="#131626" stroke="#a78bfa" stroke-opacity="0.3"/>
     <text x="146" y="24" fill="#94a3b8" font-size="10" class="id-dark-mono">COMMITS / YR</text>
-    <text x="146" y="54" fill="#a78bfa" font-size="26" class="id-dark-title">124</text>
+    <text x="146" y="54" fill="#a78bfa" font-size="26" class="id-dark-title">125</text>
 
     <rect x="264" width="120" height="72" rx="10" fill="#131626" stroke="#f472b6" stroke-opacity="0.3"/>
     <text x="278" y="24" fill="#94a3b8" font-size="10" class="id-dark-mono">TECH STACK</text>
